@@ -2291,6 +2291,9 @@ if (document.readyState === "loading") {
   const badge = document.createElement("span");
   badge.className = "sial-alert-count";
   bell.append(badge);
+  const feedbackScript = document.createElement('script');
+  feedbackScript.src = new URL('shared/vendor/notification-feedback.js?v=20261204-bell-2', root).href;
+  document.head.append(feedbackScript);
   // La página puede aportar su bandeja al mismo acceso global, sin los fixtures genéricos.
   if (document.body.dataset.sialNotificationScope === "conmat-carrier") {
     bell.setAttribute("aria-controls", "sial-alert-tray");
@@ -2456,9 +2459,8 @@ if (document.readyState === "loading") {
         render();
         if (focusedRow && reset) filterControl.querySelector("[aria-pressed=true]")?.focus({preventScroll:true});
         if (focusedRow && !reset) list.querySelector('article[data-index="'+focusedRow.dataset.index+'"] button')?.focus({preventScroll:true});
-        bell.classList.remove("alert-arrived");
-        void bell.offsetWidth;
-        bell.classList.add("alert-arrived");
+        const [id, title, priority] = entries[source];
+        window.dispatchEvent(new CustomEvent('sial:notification-arrived', {detail:{id, title, priority}}));
       }
       scheduleArrival();
     }, 18000 + Math.floor(Math.random() * 12001));

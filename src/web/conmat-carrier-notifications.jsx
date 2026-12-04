@@ -21,6 +21,15 @@ export function ConmatCarrierNotifications({companyId,onOpenRecord,internal=fals
   window.dispatchEvent(new CustomEvent('sial:notifications-state',{detail:{unread:company?unread.length:0,open}}));
   return()=>window.removeEventListener('sial:notifications-open',show);
  },[company?.id,unread.length,open]);
+ const previousArrivalIds=useRef(null);
+ useEffect(()=>{
+  const ids=new Set(own.notifications.map(item=>item.id));
+  const previous=previousArrivalIds.current;
+  previousArrivalIds.current={key,ids};
+  if(!previous||previous.key!==key)return;
+  const arrivals=own.notifications.filter(item=>!previous.ids.has(item.id));
+  if(arrivals.length){const latest=arrivals[0];window.dispatchEvent(new CustomEvent('sial:notification-arrived',{detail:{id:latest.id,title:latest.title,body:latest.description,priority:latest.priority||'Informativa'}}));}
+ },[key,own.notifications.map(item=>item.id).join('|')]);
  function markRead(id){try{const next=[...new Set([...seen,id])];localStorage.setItem(key,JSON.stringify(next));setSeen(next);setError('');return true;}catch{setError('No se pudo guardar la lectura. Inténtalo nuevamente.');return false;}}
  function toggleRead(item){try{const next=seen.includes(item.id)?seen.filter(id=>id!==item.id):[...seen,item.id];localStorage.setItem(key,JSON.stringify(next));setSeen(next);setError('');setMenu(null);}catch{setError('No se pudo guardar la lectura.');}}
  function togglePending(item){try{const next=pending.includes(item.id)?pending.filter(id=>id!==item.id):[...pending,item.id];localStorage.setItem(pendingKey,JSON.stringify(next));setPending(next);setError('');setMenu(null);}catch{setError('No se pudo guardar el pendiente.');}}
