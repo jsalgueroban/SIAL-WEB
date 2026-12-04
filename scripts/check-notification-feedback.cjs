@@ -1,0 +1,42 @@
+async page=>{
+ page.setDefaultTimeout(10000);
+ await page.addInitScript(()=>{
+  window.__bellTest={requests:0,system:0,started:0,feedback:[]};
+  const Audio=window.AudioContext;
+  if(Audio)window.AudioContext=class extends Audio{constructor(...args){super(...args);window.__bellAudio=this;}createOscillator(){const node=super.createOscillator(),start=node.start.bind(node);node.start=(...args)=>{window.__bellTest.started++;return start(...args);};return node;}};
+  window.Notification=class{static permission='default';static requestPermission(){window.__bellTest.requests++;this.permission='granted';return Promise.resolve('granted');}constructor(){window.__bellTest.system++;}close(){}};
+  window.addEventListener('sial:notification-feedback',event=>window.__bellTest.feedback.push(event.detail));
+ });
+ const failures=[];page.on('pageerror',error=>failures.push(error.message));
+ const check=(v,m)=>{if(!v)throw new Error(m);};
+ await page.setViewportSize({width:1440,height:1000});
+ await page.goto('http://127.0.0.1:5184/Errores/seguimiento-de-errores.html');
+ await page.waitForFunction(()=>Boolean(window.SIALNotificationFeedback));
+ check(await page.evaluate(()=>window.__bellTest.requests===0&&window.__bellTest.started===0),'Sin permisos ni sonido al cargar');
+ const notify=()=>page.evaluate(()=>window.dispatchEvent(new CustomEvent('sial:notification-arrived',{detail:{id:'arrival-test',title:'Error de sincronización recibido',priority:'Alta'}})));
+ await notify();
+ check(await page.evaluate(()=>window.__bellTest.feedback.at(-1).audible===false),'Sin reproducción antes de gesto');
+ await page.getByRole('button',{name:/^Notificaciones,/}).click();
+ await page.getByRole('button',{name:'Activar avisos y sonido',exact:true}).click();
+ await page.getByRole('button',{name:'Avisos activados',exact:true}).waitFor();
+ check(await page.evaluate(()=>window.__bellTest.requests===1&&window.__bellAudio.state==='running'),'Permiso solicitado en clic y audio real desbloqueado');
+ check(await page.locator('.sial-notification-permissions .bui-button').count()===2,'Controles públicos sin duplicación');
+ await page.getByRole('button',{name:'Cerrar notificaciones',exact:true}).click();
+ await notify();await notify();
+ check(await page.evaluate(()=>window.__bellTest.started===4),'Un timbre de dos notas y armónicos por ráfaga');
+ const bell=page.locator('.sial-alert-bell');
+ await page.waitForTimeout(100);
+ const visual=await bell.evaluate(node=>({priority:node.dataset.arrivalPriority,color:getComputedStyle(node.querySelector('svg')).color,transform:getComputedStyle(node.querySelector('svg')).transform,animation:getComputedStyle(node.querySelector('svg')).animationName}));
+ check(visual.priority==='Alta'&&visual.animation==='sial-bell-arrival'&&visual.transform!=='none','Sacudida fuerte y color activo');
+ await page.screenshot({path:'docs/error-tracking/bell-arrival.png'});
+ await page.waitForFunction(()=>!document.querySelector('.sial-alert-bell').classList.contains('alert-arrived'));
+ await page.getByRole('button',{name:/^Notificaciones,/}).click();await page.getByRole('button',{name:'Silenciar sonido',exact:true}).click();
+ await page.waitForTimeout(1850);const before=await page.evaluate(()=>window.__bellTest.started);await notify();check(await page.evaluate(()=>window.__bellTest.started)===before,'Silencio respetado');
+ await page.getByRole('button',{name:'Cerrar notificaciones',exact:true}).click();
+ await page.emulateMedia({reducedMotion:'reduce'});await notify();check(await bell.locator('svg').evaluate(node=>getComputedStyle(node).animationName)==='none','Movimiento reducido');
+ await page.waitForFunction(()=>!document.querySelector('.sial-alert-bell').classList.contains('alert-arrived'));
+ await page.evaluate(()=>localStorage.setItem('sial-notifications','false'));const count=await page.evaluate(()=>window.__bellTest.feedback.length);await notify();check(await page.evaluate(()=>window.__bellTest.feedback.length)===count,'Preferencia de notificaciones desactivadas');
+ await page.evaluate(()=>{localStorage.setItem('sial-notifications','true');localStorage.setItem('sial-notification-sound','true');});await page.emulateMedia({reducedMotion:'no-preference'});
+ check(!failures.length,failures.join(';'));
+ return{passed:true,visual,permission:'Notification API simulada; AudioContext real',failures};
+}

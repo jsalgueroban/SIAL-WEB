@@ -6943,8 +6943,8 @@ html[data-theme="dark"] {
 #sial-alert-tray .alert-content{display:flex;flex-direction:column;overflow:hidden;border-radius:inherit}
 #sial-alert-tray .profile-summary{flex:none}
 #sial-alert-tray article small + span{margin-inline-start:6px}
-#sial-alert-tray button:not(#notificationStateFilter *):not(#conmat-notification-filter *){font:inherit;color:inherit;border:0;background:transparent;border-radius:6px;padding:5px 8px;cursor:pointer}
-#sial-alert-tray button:not(#notificationStateFilter *):not(#conmat-notification-filter *):hover{background:var(--color-hover-surface)}
+#sial-alert-tray button:not(#notificationStateFilter *):not(#conmat-notification-filter *):not(.sial-notification-permissions *){font:inherit;color:inherit;border:0;background:transparent;border-radius:6px;padding:5px 8px;cursor:pointer}
+#sial-alert-tray button:not(#notificationStateFilter *):not(#conmat-notification-filter *):not(.sial-notification-permissions *):hover{background:var(--color-hover-surface)}
 #sial-alert-tray .alert-heading,#sial-alert-tray article{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 #sial-alert-tray .alert-heading{align-items:center;font-size:18px}
 #sial-alert-tray article{border-top:1px solid var(--color-border-subtle);padding:12px 0;flex-wrap:wrap;font-size:14px}
@@ -6961,7 +6961,27 @@ html[data-theme="dark"] {
 #sial-alert-tray .alert-empty{margin:0;padding:24px 4px;text-align:center;font-size:13px;line-height:1.5;color:var(--color-text-2)}
 #sial-alert-tray article:first-child{border-top:0}
 #sial-alert-tray article + article{border-color:var(--profile-section-border,var(--color-border-subtle))}
-
 #sial-alert-tray.profile-panel-wide{width:min(360px,calc(100vw - 24px));padding:0;overflow:visible}
 #sial-alert-tray .profile-summary{display:grid;gap:12px;padding:18px;background:var(--color-surface-raised);border-bottom:1px solid var(--color-border)}
 #sial-alert-tray .alert-list{padding-inline:18px}
+
+/* Aviso nuevo: sacudida fuerte y acento semántico, sin animación perpetua. */
+.sial-alert-bell.alert-arrived{--arrival-color:var(--color-primary-500);border-color:var(--arrival-color);background:color-mix(in srgb,var(--arrival-color) 14%,var(--color-surface));box-shadow:0 0 0 5px color-mix(in srgb,var(--arrival-color) 13%,transparent)}
+.sial-alert-bell.alert-arrived[data-arrival-priority="Alta"]{--arrival-color:var(--color-error-main)}
+.sial-alert-bell.alert-arrived[data-arrival-priority="Media"]{--arrival-color:var(--color-warning-main)}
+.sial-alert-bell.alert-arrived svg{color:var(--arrival-color)}
+.sial-alert-bell.alert-arrived::after{content:'';position:absolute;inset:-4px;pointer-events:none;border:2px solid var(--arrival-color);border-radius:50%;opacity:0}
+.sial-notification-live{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.sial-notification-permissions{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px}
+.sial-notification-permissions small{flex-basis:100%;line-height:1.5}
+.sial-notification-permissions small:empty{display:none}
+#sial-alert-tray .sial-notification-permissions .bui-button,#sial-alert-tray .sial-notification-permissions .btn{font-size:12px;min-height:36px;padding:7px 10px;border:1px solid var(--color-primary-500);color:var(--color-primary-500);background:var(--color-surface)}
+@media(prefers-reduced-motion:no-preference){
+ .sial-alert-bell.alert-arrived svg{transform-origin:50% 8%;animation:sial-bell-arrival 1150ms cubic-bezier(.36,.07,.19,.97) both}
+ .sial-alert-bell.alert-arrived::after{animation:sial-bell-halo 1100ms ease-out both}
+ .sial-alert-bell.alert-arrived .sial-alert-count{animation:sial-bell-count 600ms ease-out both}
+ @keyframes sial-bell-arrival{0%,100%{transform:rotate(0) translateY(0)}8%{transform:rotate(32deg) translateY(-2px)}17%{transform:rotate(-30deg) translateY(-2px)}27%{transform:rotate(27deg) translateY(-1px)}37%{transform:rotate(-25deg)}47%{transform:rotate(21deg)}57%{transform:rotate(-18deg)}67%{transform:rotate(13deg)}77%{transform:rotate(-9deg)}87%{transform:rotate(5deg)}94%{transform:rotate(-2deg)}}
+ @keyframes sial-bell-halo{0%{transform:scale(.9);opacity:.6}100%{transform:scale(1.55);opacity:0}}
+ @keyframes sial-bell-count{0%,100%{transform:scale(1)}35%{transform:scale(1.32)}65%{transform:scale(.95)}}
+}
+@media(prefers-reduced-motion:reduce){.sial-alert-bell.alert-arrived svg,.sial-alert-bell.alert-arrived .sial-alert-count,.sial-alert-bell.alert-arrived::after{animation:none!important;transform:none!important}}

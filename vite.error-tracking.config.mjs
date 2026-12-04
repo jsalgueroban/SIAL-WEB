@@ -1,0 +1,4 @@
+import {resolve,dirname} from 'node:path';
+import {createRequire} from 'node:module';
+const library=dirname(createRequire(import.meta.url).resolve('banasan-ui-errors'));
+export default {resolve:{alias:[{find:'@banasandev/banasan-ui/charts',replacement:resolve(library,'charts.js')},{find:'@banasandev/banasan-ui/style.css',replacement:resolve(library,'banasan-ui.css')},{find:'@banasandev/banasan-ui',replacement:resolve(library,'banasan-ui.js')}],dedupe:['react','react-dom','echarts']},define:{'process.env.NODE_ENV':JSON.stringify('production')},build:{outDir:'shared/vendor',emptyOutDir:false,cssCodeSplit:false,lib:{entry:resolve('src/web/error-tracking.jsx'),name:'SIALErrorTracking',formats:['iife'],fileName:()=> 'error-tracking.js',cssFileName:'error-tracking'},rollupOptions:{onwarn(w,h){if(w.code!=='MODULE_LEVEL_DIRECTIVE')h(w);}}}};
