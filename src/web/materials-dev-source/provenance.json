@@ -1,0 +1,169 @@
+{
+  "repository": "fe-sial-web",
+  "branch": "origin/dev",
+  "revision": "9163cf57d817831a27819933b209324a35e69b75",
+  "change": "PR 2661 / fdf51df5",
+  "files": [
+    {
+      "path": "components/material-delivery-box-icon.tsx",
+      "sha256": "B0E3A1E6187AFABEB3252C36C8442AB7F4F2C715C56DD0249C38602797E66529",
+      "identical": true,
+      "sourceSha256": "B0E3A1E6187AFABEB3252C36C8442AB7F4F2C715C56DD0249C38602797E66529",
+      "currentSha256": "B0E3A1E6187AFABEB3252C36C8442AB7F4F2C715C56DD0249C38602797E66529",
+      "status": "unchanged"
+    },
+    {
+      "path": "components/material-traceability-delivery.module.css",
+      "sha256": "D77EE935B7B7DCABAA096763752895245118F9B593B1BD2AC16553B716487A64",
+      "identical": true,
+      "sourceSha256": "D77EE935B7B7DCABAA096763752895245118F9B593B1BD2AC16553B716487A64",
+      "currentSha256": "D77EE935B7B7DCABAA096763752895245118F9B593B1BD2AC16553B716487A64",
+      "status": "unchanged"
+    },
+    {
+      "path": "components/material-traceability-motion.module.css",
+      "sha256": "0EBDEFB93F740F43F1BA1467B74C403659969D8BD714A89A63D413497DF3D38A",
+      "identical": true,
+      "sourceSha256": "0EBDEFB93F740F43F1BA1467B74C403659969D8BD714A89A63D413497DF3D38A",
+      "currentSha256": "0EBDEFB93F740F43F1BA1467B74C403659969D8BD714A89A63D413497DF3D38A",
+      "status": "unchanged"
+    },
+    {
+      "path": "components/material-traceability-order-documents.tsx",
+      "sha256": "EA27A8F6DEFC2386F228E38F5B00955B6C677A13BD72339673787F15886E8C58",
+      "identical": true,
+      "sourceSha256": "EA27A8F6DEFC2386F228E38F5B00955B6C677A13BD72339673787F15886E8C58",
+      "currentSha256": "EA27A8F6DEFC2386F228E38F5B00955B6C677A13BD72339673787F15886E8C58",
+      "status": "unchanged"
+    },
+    {
+      "path": "components/material-traceability-order-summary.tsx",
+      "sha256": "E97FCFD6D41D86D8790A265D3FCC0F912B408E01838138815556CC5FCE750D58",
+      "identical": false,
+      "sourceSha256": "E97FCFD6D41D86D8790A265D3FCC0F912B408E01838138815556CC5FCE750D58",
+      "currentSha256": "DD5B7A94EABA91C2BC95EB57A7277729D5CAA3C82E797EC1A85280DD8BA48527",
+      "status": "normalized-for-delivery"
+    },
+    {
+      "path": "components/material-traceability-order-trace.tsx",
+      "sha256": "28D0D113481D682789EFA8AB8CF7CA1418718A1F8679028429B52BFA2F9C14EC",
+      "identical": false,
+      "sourceSha256": "28D0D113481D682789EFA8AB8CF7CA1418718A1F8679028429B52BFA2F9C14EC",
+      "currentSha256": "3A070904B61F6FB854B26C839FAC49F46834A60D02B4AEF3AC859644D218BF9F",
+      "status": "extended-for-returns"
+    },
+    {
+      "path": "components/material-traceability-pod-evidence.tsx",
+      "sha256": "42F0A86C2FEC116AA57EB834767B7939236A68468EF2B0A40BA7570CF62EED7C",
+      "identical": false,
+      "sourceSha256": "42F0A86C2FEC116AA57EB834767B7939236A68468EF2B0A40BA7570CF62EED7C",
+      "currentSha256": "69130872DA0AB192ABE024E15BCF2330B22B4A191595558A4F9AE59BD801FBF0",
+      "status": "extended-for-returns"
+    },
+    {
+      "path": "components/material-traceability-progress-card.tsx",
+      "sha256": "752AD498A166DAFE6EBBEEF3ED3110C99EB22845CE73E5F89E66EA9C5536F0A1",
+      "identical": false,
+      "sourceSha256": "752AD498A166DAFE6EBBEEF3ED3110C99EB22845CE73E5F89E66EA9C5536F0A1",
+      "currentSha256": "07D843B052E32BE550B8A22A63610FEA43CBD328788D81819F312A148987CDDA",
+      "status": "extended-for-returns"
+    },
+    {
+      "path": "components/material-traceability-query-empty-state.tsx",
+      "sha256": "8BFE0582D198262F65956C3AEAAA14865E9027AFABA4C75F7BAF41EBB8ED7902",
+      "identical": false,
+      "sourceSha256": "8BFE0582D198262F65956C3AEAAA14865E9027AFABA4C75F7BAF41EBB8ED7902",
+      "currentSha256": "9661DA303CE6FB1F0D59A34678AB15152DF6D2E1E2D407D6E1C90A901877B045",
+      "status": "normalized-for-delivery"
+    },
+    {
+      "path": "components/material-traceability-scheduling-trace.tsx",
+      "sha256": "AFCD5697D83B7BB3740F2B5283A12A35E37557112D49E4EBF9D3AB50B14753C5",
+      "identical": false,
+      "sourceSha256": "AFCD5697D83B7BB3740F2B5283A12A35E37557112D49E4EBF9D3AB50B14753C5",
+      "currentSha256": "E233641656F76F19CB8B5576F79D5A19ECFDC20031F5324DF4C6F4CED1454F61",
+      "status": "extended-for-returns"
+    },
+    {
+      "path": "components/material-traceability-workbench.tsx",
+      "sha256": "8451719BC95766CD5ACDFD86FDFD6ECE3259B8EA6E3CB5F7800ADD19826F5FD8",
+      "identical": false,
+      "sourceSha256": "8451719BC95766CD5ACDFD86FDFD6ECE3259B8EA6E3CB5F7800ADD19826F5FD8",
+      "currentSha256": "AB8166ED89CA069F082525439D81AD5D0C1F5D0CD46B2A697878022C80DA7A09",
+      "status": "extended-for-returns"
+    },
+    {
+      "path": "hooks/use-journey-vehicle.ts",
+      "sha256": "869E80D5769616B2FC006DC78AF8747543F4DCDE9C06E1EAF0C53FA18E8725D2",
+      "identical": true,
+      "sourceSha256": "869E80D5769616B2FC006DC78AF8747543F4DCDE9C06E1EAF0C53FA18E8725D2",
+      "currentSha256": "869E80D5769616B2FC006DC78AF8747543F4DCDE9C06E1EAF0C53FA18E8725D2",
+      "status": "unchanged"
+    },
+    {
+      "path": "hooks/use-trace-journey.ts",
+      "sha256": "AAF4A2B9872EE2B4ADFE8E2F4396D68B9CCFCC078B14EBFF7A73E83C9A9EF142",
+      "identical": false,
+      "sourceSha256": "AAF4A2B9872EE2B4ADFE8E2F4396D68B9CCFCC078B14EBFF7A73E83C9A9EF142",
+      "currentSha256": "43BF71FBA742C26A91A16098F565196E84F4245B541CDE63030B483F768CE796",
+      "status": "extended-for-returns"
+    },
+    {
+      "path": "types/material-traceability-pod.ts",
+      "sha256": "BE45B639E3F70051C4B1E1F66B61BDB2812B148E626D07F4542BD4783EEFD50E",
+      "identical": false,
+      "sourceSha256": "BE45B639E3F70051C4B1E1F66B61BDB2812B148E626D07F4542BD4783EEFD50E",
+      "currentSha256": "090428FB6B898AF35D369384FD5106B0A143FB8A2F650CD8354AA5296E734AC6",
+      "status": "normalized-for-delivery"
+    },
+    {
+      "path": "types/material-traceability-scheduling.ts",
+      "sha256": "E915D8D02DC9DF3AE0E45FDE1C62E58EA70E9EBB582C097239DF7F91A593B415",
+      "identical": false,
+      "sourceSha256": "E915D8D02DC9DF3AE0E45FDE1C62E58EA70E9EBB582C097239DF7F91A593B415",
+      "currentSha256": "C77C0E8FF9613A91C383678ECE4B2E7151BFE80D03BEF8FA273760750FEF1C61",
+      "status": "normalized-for-delivery"
+    },
+    {
+      "path": "types/material-traceability.ts",
+      "sha256": "7384E21E866635A1256B949E432E522823BD549A3366720233DCDE818A3E6309",
+      "identical": false,
+      "sourceSha256": "7384E21E866635A1256B949E432E522823BD549A3366720233DCDE818A3E6309",
+      "currentSha256": "12C22B5356D2102E0A44968A75AAAA305147D9A3C414417A35C651895B00CA46",
+      "status": "normalized-for-delivery"
+    },
+    {
+      "path": "utils/material-traceability-conciliation.ts",
+      "sha256": "55994E1DAE74D536B5E302B9B4C250F5CC5542F6427408B16DBE4A9E60A22A8C",
+      "identical": true,
+      "sourceSha256": "55994E1DAE74D536B5E302B9B4C250F5CC5542F6427408B16DBE4A9E60A22A8C",
+      "currentSha256": "55994E1DAE74D536B5E302B9B4C250F5CC5542F6427408B16DBE4A9E60A22A8C",
+      "status": "unchanged"
+    },
+    {
+      "path": "utils/material-traceability-pod-route.ts",
+      "sha256": "90E6C324D626A69820C97C1C1134E0AFFD745D91DE531162CE8D45C0EEEF55B1",
+      "identical": false,
+      "sourceSha256": "90E6C324D626A69820C97C1C1134E0AFFD745D91DE531162CE8D45C0EEEF55B1",
+      "currentSha256": "A4DFEE1CAEC31AF37C18FEF30A67FCE6068EE4B572ED1021754F543A99BACC92",
+      "status": "normalized-for-delivery"
+    },
+    {
+      "path": "utils/positive-integer.ts",
+      "sha256": "E9BE39A3DD6A57F6A4E5258C8FA9074A65893287413CBE9D2ADED3CDB4AD7DB1",
+      "identical": true,
+      "sourceSha256": "E9BE39A3DD6A57F6A4E5258C8FA9074A65893287413CBE9D2ADED3CDB4AD7DB1",
+      "currentSha256": "E9BE39A3DD6A57F6A4E5258C8FA9074A65893287413CBE9D2ADED3CDB4AD7DB1",
+      "status": "unchanged"
+    },
+    {
+      "path": "utils/traceability-request.ts",
+      "sha256": "BD008F37E20A1987DA685C676EA858F7787917041FA6685D22239525702E27EB",
+      "identical": true,
+      "sourceSha256": "BD008F37E20A1987DA685C676EA858F7787917041FA6685D22239525702E27EB",
+      "currentSha256": "BD008F37E20A1987DA685C676EA858F7787917041FA6685D22239525702E27EB",
+      "status": "unchanged"
+    }
+  ],
+  "extension": "Integración HU2926: resultado del recibido y agregado de devolución separado; base dev conservada."
+}
