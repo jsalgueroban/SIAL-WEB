@@ -3,21 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SIAL | Trazabilidad del pedido</title>
+  <title>SIAL | Trazabilidad de transporte</title>
   <script>(function(){const t=localStorage.getItem("sial-theme");const d=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.dataset.theme=t||(d?"dark":"light");})();</script>
   <link rel="stylesheet" href="../shared/vendor/sial-ui-runtime.css" />
   <link rel="stylesheet" href="trazabilidad-pedido.css?v=20261026-trace-alternative-1" />
+  <link rel="stylesheet" href="../shared/vendor/materials-returns.css?v=dev-9163cf57-returns-5" />
 </head>
 <body data-view-family="gestion">
   <div class="app-shell">
     <aside class="sidebar" aria-label="Navegación principal"><div class="brand"><span class="brand-badge">S</span><span>SIAL</span></div><p class="menu-caption">Materiales</p><nav data-nav></nav></aside>
     <header class="header"><div class="header-left"><button class="icon-btn" type="button" data-sidebar-toggle aria-label="Abrir menú"><svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><label class="search"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input aria-label="Búsqueda principal" placeholder="Buscar..." /></label></div><div class="header-right"><button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Cambiar tema" aria-pressed="false"><svg class="icon theme-icon theme-icon-moon" viewBox="0 0 24 24"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8Z"></path></svg><svg class="icon theme-icon theme-icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2"></path></svg></button><button class="icon-btn" type="button" aria-label="Notificaciones"><svg class="icon" viewBox="0 0 24 24"><path d="M15 17h5l-1.4-1.4A2 2 0 0 1 18 14.2V11a6 6 0 1 0-12 0v3.2a2 2 0 0 1-.6 1.4L4 17h5"></path><path d="M10 17a2 2 0 0 0 4 0"></path></svg></button><span class="avatar">QA</span></div></header>
     <main class="main">
-      <section class="page order-trace" data-sial-react-view="materials-order-trace"></section>
+      <section class="page order-trace" data-sial-returns-view></section>
     </main>
   </div>
   <script src="../shared/sial-core.js?v=20261104-pages-nav"></script>
   <script>SIALCore.initShell({ area: "gestion", module: "materiales", view: new URLSearchParams(location.search).get("composicion") === "alternativa" ? "trazabilidad-pedido-alternativa" : "trazabilidad-pedido" });</script>
   <script defer src="../shared/vendor/sial-ui-runtime.js?v=20261104-pages-nav2"></script>
+  <script defer src="../shared/vendor/materials-returns.js?v=dev-9163cf57-returns-5"></script>
 </body>
 </html>

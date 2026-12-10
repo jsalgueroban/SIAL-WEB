@@ -1,0 +1,421 @@
+@import "tailwindcss";
+@import "./fonts.css";
+@layer theme, base, components, utilities;
+
+@layer base {
+  * {
+    font-family: var(--poppins);
+  }
+}
+
+@layer theme {
+  :root {
+    --color-primary-50: #f2f7fc;
+    --color-primary-100: #e6f0f8;
+    --color-primary-500: #005ca8;
+    --color-primary-600: #004a87;
+    --color-primary-700: #003766;
+    --color-success-main: #2e7d32;
+    --color-success-bg: #edf7ed;
+    --color-success-text: #1e5a22;
+    --color-warning-main: #d4a800;
+    --color-warning-bg: #fff7cc;
+    --color-warning-text: #6b5300;
+    --color-error-main: #d32f2f;
+    --color-error-bg: #fdecea;
+    --color-error-text: #7a1c1c;
+    --color-info-main: #0288d1;
+    --color-info-bg: #e3f2fd;
+    --color-info-text: #0b4f75;
+    --color-bg: #f5f7fa;
+    --color-surface: #ffffff;
+    --color-surface-raised: #ffffff;
+    --color-surface-overlay: #ffffff;
+    --color-border: #d9dde3;
+    --color-border-subtle: #e7eaf0;
+    --color-text: #1a1f36;
+    --color-text-2: #5b6475;
+    --color-text-3: #687386;
+    --color-focus-ring: #005ca8;
+    --color-field-bg: #ffffff;
+    --color-field-readonly-bg: #f8fafc;
+    --color-field-error-bg: #fff9f9;
+    --color-header-field-bg: #f3f6f9;
+    --color-hover-surface: #f1f5f9;
+    --color-nav-hover: #f8fbfd;
+    --color-soft-surface: #f8fafc;
+    --color-avatar-bg: #eef2f6;
+    --color-table-head-bg: #fcfdfe;
+    --color-empty-bg: #fcfdfe;
+    --color-bar-bg: #edf1f5;
+    --color-on-primary: #ffffff;
+    --color-ribbon-bl: #5c6670;
+    --color-ribbon-az: #0072bc;
+    --color-ribbon-ro: #d32f2f;
+    --color-ribbon-ca: #7b5b3a;
+    --color-ribbon-ne: #1f2933;
+    --color-ribbon-na: #e07b22;
+    --color-ribbon-ve: #2e7d32;
+    --color-ribbon-am: #d4a800;
+    --color-ribbon-am-text: #1a1f36;
+    --color-backdrop: rgba(26, 31, 54, 0.28);
+    --shadow-elevated: 0 4px 16px rgba(16, 24, 40, 0.08);
+    --shadow-overlay: 0 12px 32px rgba(16, 24, 40, 0.16);
+    --motion-duration-fast: 160ms;
+    --motion-duration-base: 220ms;
+    --motion-duration-slow: 340ms;
+    --motion-duration-loading: 900ms;
+    --motion-ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --motion-ease-emphasis: cubic-bezier(0.16, 1, 0.3, 1);
+    --sidebar-width: 264px;
+    --sidebar-collapsed-width: 72px;
+    --header-height: 64px;
+    --tree-row: 36px;
+    --tree-radius: 10px;
+    --tree-line-width: 2px;
+    --tree-fold: 300ms;
+    --tree-draw: 400ms;
+    --font-primary: "Poppins", "Segoe UI", Arial, sans-serif;
+    --radius-control: 8px;
+    --radius-surface: 12px;
+    --radius-pill: 999px;
+    --poppins: Poppins, "Segoe UI", Arial, sans-serif;
+
+    --auth-visual-overlay-primary-strong: color-mix(in srgb, var(--color-primary-700) 66%, transparent);
+    --auth-visual-overlay-primary-soft: color-mix(in srgb, var(--color-primary-700) 16%, transparent);
+    --auth-visual-overlay-primary-end: color-mix(in srgb, var(--color-primary-700) 58%, transparent);
+    --auth-visual-overlay-depth: color-mix(in srgb, var(--color-text) 72%, transparent);
+    --auth-visual-overlay-depth-soft: color-mix(in srgb, var(--color-text) 8%, transparent);
+    --auth-badge-bg: var(--color-warning-bg);
+    --auth-badge-text: var(--color-warning-text);
+    --auth-control-soft: color-mix(in srgb, var(--color-on-primary) 14%, transparent);
+    --auth-control-border: color-mix(in srgb, var(--color-on-primary) 50%, transparent);
+    --auth-dot-bg: color-mix(in srgb, var(--color-on-primary) 42%, transparent);
+    --auth-focus-shadow: color-mix(in srgb, var(--color-primary-500) 14%, transparent);
+    --auth-focus-shadow-soft: color-mix(in srgb, var(--color-primary-500) 12%, transparent);
+    --auth-error-shadow: color-mix(in srgb, var(--color-error-main) 16%, transparent);
+    --auth-sweep: color-mix(in srgb, var(--color-surface) 38%, transparent);
+    --auth-spinner-border: color-mix(in srgb, var(--color-on-primary) 45%, transparent);
+
+    font-family: var(--poppins);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  font-family: var(--poppins);
+  --color-primary-50: #102b45;
+  --color-primary-100: #12345a;
+  --color-primary-500: #1d7fe0;
+  --color-primary-600: #176bc0;
+  --color-primary-700: #12559a;
+  --color-success-main: #4caf63;
+  --color-success-bg: #153322;
+  --color-success-text: #b7efc2;
+  --color-warning-main: #e0b23a;
+  --color-warning-bg: #3b2f10;
+  --color-warning-text: #ffe082;
+  --color-error-main: #f06262;
+  --color-error-bg: #3b171a;
+  --color-error-text: #ffb4b4;
+  --color-info-main: #4aa8e8;
+  --color-info-bg: #143142;
+  --color-info-text: #b9dcff;
+  --color-bg: #0f1724;
+  --color-surface: #151e2d;
+  --color-surface-raised: #1b2636;
+  --color-surface-overlay: #223048;
+  --color-border: #2e3b52;
+  --color-border-subtle: #253247;
+  --color-text: #f3f6fb;
+  --color-text-2: #c3cbda;
+  --color-text-3: #94a0b6;
+  --color-focus-ring: #4da3f5;
+  --color-field-bg: #101928;
+  --color-field-readonly-bg: #1a2435;
+  --color-field-error-bg: #32171b;
+  --color-header-field-bg: #101928;
+  --color-hover-surface: #223048;
+  --color-nav-hover: #1b2636;
+  --color-soft-surface: #101928;
+  --color-avatar-bg: #243247;
+  --color-table-head-bg: #101928;
+  --color-empty-bg: #111c2c;
+  --color-bar-bg: #263449;
+  --color-on-primary: #ffffff;
+  --color-ribbon-bl: #5c6670;
+  --color-ribbon-az: #0072bc;
+  --color-ribbon-ro: #d32f2f;
+  --color-ribbon-ca: #7b5b3a;
+  --color-ribbon-ne: #1f2933;
+  --color-ribbon-na: #e07b22;
+  --color-ribbon-ve: #2e7d32;
+  --color-ribbon-am: #d4a800;
+  --color-ribbon-am-text: #1a1f36;
+  --color-backdrop: rgba(3, 7, 18, 0.64);
+  --shadow-elevated: 0 4px 16px rgba(16, 24, 40, 0.08);
+  --shadow-overlay: 0 18px 44px rgba(0, 0, 0, 0.45);
+
+  --auth-visual-overlay-primary-strong: color-mix(in srgb, var(--color-bg) 72%, transparent);
+  --auth-visual-overlay-primary-soft: color-mix(in srgb, var(--color-bg) 34%, transparent);
+  --auth-visual-overlay-primary-end: color-mix(in srgb, var(--color-bg) 64%, transparent);
+  --auth-visual-overlay-depth: color-mix(in srgb, var(--color-bg) 58%, transparent);
+  --auth-visual-overlay-depth-soft: color-mix(in srgb, var(--color-bg) 12%, transparent);
+  --auth-dot-bg: color-mix(in srgb, var(--color-text-2) 42%, transparent);
+  --auth-control-soft: color-mix(in srgb, var(--color-surface-overlay) 52%, transparent);
+  --auth-control-border: var(--color-border);
+}
+
+:root[data-theme="light"] {
+  font-family: var(--font-primary);
+
+  color-scheme: light;
+  --color-primary-50: #f2f7fc;
+  --color-primary-100: #e6f0f8;
+  --color-primary-500: #005ca8;
+  --color-primary-600: #004a87;
+  --color-primary-700: #003766;
+  --color-success-main: #2e7d32;
+  --color-success-bg: #edf7ed;
+  --color-success-text: #1e5a22;
+  --color-warning-main: #d4a800;
+  --color-warning-bg: #fff7cc;
+  --color-warning-text: #6b5300;
+  --color-error-main: #d32f2f;
+  --color-error-bg: #fdecea;
+  --color-error-text: #7a1c1c;
+  --color-info-main: #0288d1;
+  --color-info-bg: #e3f2fd;
+  --color-info-text: #0b4f75;
+  --color-bg: #f5f7fa;
+  --color-surface: #ffffff;
+  --color-surface-raised: #ffffff;
+  --color-surface-overlay: #ffffff;
+  --color-border: #d9dde3;
+  --color-border-subtle: #e7eaf0;
+  --color-text: #1a1f36;
+  --color-text-2: #5b6475;
+  --color-text-3: #687386;
+  --color-focus-ring: #005ca8;
+  --color-field-bg: #ffffff;
+  --color-field-readonly-bg: #f8fafc;
+  --color-field-error-bg: #fff9f9;
+  --color-header-field-bg: #f3f6f9;
+  --color-hover-surface: #f1f5f9;
+  --color-nav-hover: #f8fbfd;
+  --color-soft-surface: #f8fafc;
+  --color-avatar-bg: #eef2f6;
+  --color-table-head-bg: #fcfdfe;
+  --color-empty-bg: #fcfdfe;
+  --color-bar-bg: #edf1f5;
+  --color-on-primary: #ffffff;
+  --color-ribbon-bl: #5c6670;
+  --color-ribbon-az: #0072bc;
+  --color-ribbon-ro: #d32f2f;
+  --color-ribbon-ca: #7b5b3a;
+  --color-ribbon-ne: #1f2933;
+  --color-ribbon-na: #e07b22;
+  --color-ribbon-ve: #2e7d32;
+  --color-ribbon-am: #d4a800;
+  --color-ribbon-am-text: #1a1f36;
+  --color-backdrop: rgba(26, 31, 54, 0.28);
+  --shadow-elevated: 0 4px 16px rgba(16, 24, 40, 0.08);
+  --shadow-overlay: 0 12px 32px rgba(16, 24, 40, 0.16);
+  --motion-duration-fast: 160ms;
+  --motion-duration-base: 220ms;
+  --motion-duration-slow: 340ms;
+  --motion-duration-loading: 900ms;
+  --motion-ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --motion-ease-emphasis: cubic-bezier(0.16, 1, 0.3, 1);
+  --sidebar-width: 264px;
+  --sidebar-collapsed-width: 72px;
+  --header-height: 64px;
+  --tree-row: 36px;
+  --tree-radius: 10px;
+  --tree-line-width: 2px;
+  --tree-fold: 300ms;
+  --tree-draw: 400ms;
+  --font-primary: "Poppins", "Segoe UI", Arial, sans-serif;
+  --radius-control: 8px;
+  --radius-surface: 12px;
+  --radius-pill: 999px;
+
+  --auth-visual-overlay-primary-strong: color-mix(in srgb, var(--color-primary-700) 66%, transparent);
+  --auth-visual-overlay-primary-soft: color-mix(in srgb, var(--color-primary-700) 16%, transparent);
+  --auth-visual-overlay-primary-end: color-mix(in srgb, var(--color-primary-700) 58%, transparent);
+  --auth-visual-overlay-depth: color-mix(in srgb, var(--color-text) 72%, transparent);
+  --auth-visual-overlay-depth-soft: color-mix(in srgb, var(--color-text) 8%, transparent);
+  --auth-badge-bg: var(--color-warning-bg);
+  --auth-badge-text: var(--color-warning-text);
+  --auth-control-soft: color-mix(in srgb, var(--color-on-primary) 14%, transparent);
+  --auth-control-border: color-mix(in srgb, var(--color-on-primary) 50%, transparent);
+  --auth-dot-bg: color-mix(in srgb, var(--color-on-primary) 42%, transparent);
+  --auth-focus-shadow: color-mix(in srgb, var(--color-primary-500) 14%, transparent);
+  --auth-focus-shadow-soft: color-mix(in srgb, var(--color-primary-500) 12%, transparent);
+  --auth-error-shadow: color-mix(in srgb, var(--color-error-main) 16%, transparent);
+  --auth-sweep: color-mix(in srgb, var(--color-surface) 38%, transparent);
+  --auth-spinner-border: color-mix(in srgb, var(--color-on-primary) 45%, transparent);
+}
+
+#root {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.bui-drawer-container .bui-drawer-heading,
+.bui-drawer-container .bui-drawer-title,
+.bui-drawer-container .bui-drawer-subtitle {
+  text-align: left;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--color-bg);
+  font-size: 14px;
+  font-family: var(--font-primary);
+}
+
+h1 {
+  color: var(--color-text);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.14;
+}
+
+h2 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+h3 {
+  color: var(--color-text);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+h5 {
+  color: var(--color-text-3);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+figure.opacity-100 {
+  @apply opacity-100!;
+}
+
+@keyframes sial-letter-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-260%) scale(0.94, 1.14);
+    animation-timing-function: cubic-bezier(0.55, 0, 0.95, 0.45);
+  }
+  12% {
+    opacity: 1;
+  }
+  56% {
+    opacity: 1;
+    transform: translateY(0) scale(1.12, 0.74);
+    animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
+  74% {
+    transform: translateY(-7%) scale(0.97, 1.05);
+    animation-timing-function: ease-in;
+  }
+  88% {
+    transform: translateY(0) scale(1.02, 0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+.sial-letter {
+  display: inline-block;
+  transform-origin: 50% 100%;
+  animation: sial-letter-drop 760ms both;
+  animation-delay: calc(var(--i, 0) * 110ms + 90ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sial-letter {
+    animation: none;
+  }
+}
+
+/* Product form composition; inputs, feedback and buttons remain library components. */
+.sial-inline-form.bui-card,
+form.sial-inline-form,
+section.sial-inline-form {
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 16px 20px 24px;
+  padding: 18px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-surface);
+  background: var(--color-soft-surface);
+  box-shadow: var(--shadow-elevated);
+}
+.sial-inline-form__heading {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-text);
+}
+.sial-inline-form__description {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-text-2);
+}
+.sial-inline-form > header,
+.sial-inline-form > .mb-5,
+.sial-inline-form > .border-b-0 {
+  margin-block-end: 0;
+}
+.sial-inline-form form > section:last-of-type {
+  margin-block-end: 0;
+}
+.sial-inline-form__password > :first-child {
+  margin-block-start: 16px;
+}
+.sial-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-block-start: 24px;
+  padding-block-start: 24px;
+  border-block-start: 1px solid var(--color-border-subtle);
+}
+.sial-form-actions--compact {
+  margin-block-start: 20px;
+  padding-block-start: 0;
+  border-block-start: 0;
+}
+@media (max-width: 600px) {
+  .sial-form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .sial-form-actions > * {
+    width: 100%;
+  }
+}
+
+.sial-inline-register {
+  display: flow-root;
+}
+.sial-inline-register:has(form) + div > .bui-table-wrapper,
+form.sial-inline-form + .bui-table-wrapper {
+  border-block-start: 0;
+}
