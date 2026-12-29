@@ -1,0 +1,96 @@
+.matrix-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 492px), 1fr));
+  gap: 16px;
+}
+.matrix-metrics > div {
+  position: relative;
+  container-type: inline-size;
+  min-width: 0;
+}
+.matrix-metrics .bui-chart-panel {
+  box-shadow: var(--shadow-elevated);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 44%);
+  grid-template-rows: auto 1fr;
+  align-items: center;
+  gap: 0 14px;
+  height: 100%;
+  padding: 16px;
+}
+.matrix-metrics .bui-chart-panel > header {
+  grid-column: 1 / -1;
+  margin-bottom: 8px;
+}
+.matrix-distribution .bui-chart-panel > header {
+  padding-right: 224px;
+}
+.matrix-switch {
+  position: absolute;
+  z-index: 1;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  gap: 6px;
+}
+.matrix-switch button {
+  min-height: 36px;
+  padding: 6px 10px;
+}
+.matrix-metrics .bui-sial-chart,
+.matrix-metrics .bui-chart-panel-legend {
+  margin-top: 0;
+  min-width: 0;
+}
+.matrix-metrics .bui-chart-panel-legend button {
+  width: 100%;
+  min-height: 30px;
+  padding: 4px 6px;
+  gap: 6px;
+}
+.matrix-metrics .bui-chart-panel-legend button > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.matrix-pallets .bui-chart-panel {
+  grid-template-columns: minmax(0, 1fr) minmax(160px, 36%);
+  grid-template-rows: auto 1fr 1fr;
+}
+.matrix-pallets .bui-chart-panel-summary {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: end;
+  margin: 0 0 8px;
+  gap: 6px;
+}
+.matrix-pallets .bui-chart-panel-summary strong {
+  font-size: 24px;
+}
+.matrix-pallets .bui-chart-panel-summary + div {
+  grid-column: 1;
+  grid-row: 2 / span 2;
+}
+.matrix-pallets .bui-chart-panel-legend {
+  grid-column: 2;
+  grid-row: 3;
+  align-self: start;
+}
+@container (max-width: 480px) {
+  .matrix-metrics .bui-chart-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .matrix-distribution .bui-chart-panel > header {
+    padding: 0 0 46px;
+  }
+  .matrix-switch {
+    top: 78px;
+    left: 16px;
+    right: auto;
+  }
+  .matrix-pallets .bui-chart-panel-legend {
+    align-self: stretch;
+  }
+}
