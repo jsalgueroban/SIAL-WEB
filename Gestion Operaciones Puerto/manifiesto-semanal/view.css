@@ -221,3 +221,10 @@ body:has(.expanded){overflow:hidden}
 #manifest .ref-body>:last-child{border-bottom:0}
 #manifest .consult-row{width:36px;height:36px;display:inline-flex;justify-content:center;align-items:center;border:1px solid var(--color-border);border-radius:8px;color:var(--color-primary-500);background:var(--color-surface)}
 #manifest .consult-row:hover{background:var(--wash)}
+
+
+#manifest .book:not(.expanded) .sheet{border-radius:0}
+#manifest .matrix-pagination{min-width:0;background:var(--paper);border-radius:0 0 12px 12px;overflow:hidden}
+#manifest .book.expanded{grid-template-rows:auto auto auto auto minmax(0,1fr) auto}
+#manifest .expanded .sheet{grid-row:5}
+#manifest .expanded .matrix-pagination{grid-row:6}

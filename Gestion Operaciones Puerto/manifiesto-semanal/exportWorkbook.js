@@ -4,7 +4,7 @@ const edge={style:'thin',color:{argb:'FFDCE4EB'}}
 export default async function exportWorkbook(groups,rows,mode,value,totals){
  const workbook=new window.ExcelJS.Workbook()
  workbook.creator='SIAL'
- workbook.title='Manifiesto DEMO-38 · Semana 38 de 2026'
+ workbook.title='Manifiesto Anonimizado · Semana 38 de 2026'
  const isRefs=mode==='Referencias'
  const sheet=workbook.addWorksheet(mode,{views:[{state:'frozen',xSplit:isRefs?1:3,ySplit:2,topLeftCell:isRefs?'B3':'D3',showGridLines:false}]})
  const cols=groups.flatMap(g=>g[1])
@@ -63,7 +63,7 @@ export default async function exportWorkbook(groups,rows,mode,value,totals){
  const file=await workbook.xlsx.writeBuffer()
  const a=document.createElement('a')
  a.href=URL.createObjectURL(new Blob([file],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}))
- a.download='Manifiesto-DEMO-38-2026-S38-'+mode+'.xlsx'
+ a.download='Manifiesto-Anonimizado-2026-S38-'+mode+'.xlsx'
  a.click()
  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
