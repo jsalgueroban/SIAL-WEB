@@ -32,7 +32,7 @@ function Detail({r,close}){
  <Facts items={{'Fecha':r.date+'/2026','Sector':r.sector,'Tipo de fruta':r.fruit,'Estibas':fmt(r.pallets)}}/>
  {r.fruit==='Sin clasificar'&&<Notice variant="warning">El manifiesto registra 0 como tipo de fruta. Revisa el dato en origen.</Notice>}</section>
  <section><h2>Transporte</h2>
- <Facts items={{'Tipo':r.transport,'Placa':r.plate,...(r.container?{'Contenedor':r.container,'Sello':r.seal,'Chasis':r.chassis}:{}),'Transportador':r.carrier}}/></section>
+ <Facts items={{'Tipo':r.transport,'Placa':r.plate,...(r.container?{'Contenedor':r.container,'Sello':r.seal,'Chasis':r.chassis}:{}),'Transportador':r.carrier,'Conductor':r.driver}}/></section>
  <section><h2>Turnos y horarios</h2>
  <Facts items={{'Turno en finca':r.farmTurn,'Turno en puerto':r.portTurn,'Llegada a finca':r.arrival,'Salida de finca':r.departure,'Llegada a puerto':r.port}}/></section>
  <section><h2>Referencias <Chip tone="info">{fmt(r.boxes)} cajas</Chip></h2>
@@ -123,7 +123,7 @@ function App(){
  const update=(key,value)=>{setFilters({...filters,[key]:value});setPage(1)}
  function switchTo(m){setMode(m);setPage(1);setSort(m===1?{key:'boxes',direction:'desc'}:undefined)}
  const q=norm(filters.search)
- const filtered=(available?data:[]).filter(r=>['date','code','transport','fruit'].every(k=>!filters[k]||r[k]===filters[k])&&(!q||[r.receipt,r.plate,r.container,r.farm,r.code,r.seal].some(v=>norm(v).includes(q))))
+ const filtered=(available?data:[]).filter(r=>['date','code','transport','fruit'].every(k=>!filters[k]||r[k]===filters[k])&&(!q||[r.receipt,r.plate,r.container,r.farm,r.code,r.seal,r.driver].some(v=>norm(v).includes(q))))
  const selected=filters.reference||[]
  const rows=selectProducts(filtered,selected)
  function choose(codes){update('reference',codes?.length?codes:undefined)}
@@ -146,7 +146,7 @@ function App(){
  return <>
  <div className="manifest-page">
  <div>
- <div className="page-eyebrow"><a href="index.html">Operaciones de puerto</a> / Embarques · Datos anonimizados</div>
+ <div className="page-eyebrow"><a href="index.html">Operaciones de puerto</a> / Embarques · Semana 38 de 2026</div>
  <div className="manifest-heading">
  <div className="sial-heading-with-help"><h1 className="page-title">Manifiesto de embarque</h1>
  <HelpTooltip label="Información sobre Manifiesto de embarque">Consulta las cargas de la semana por finca, transporte y referencia. Los indicadores se actualizan con los filtros. Una remisión puede ocupar varias filas. Los contenedores se cuentan una sola vez. Las cajas corresponden a las referencias elegidas. Las estibas se cuentan por carga porque no están desglosadas por referencia.</HelpTooltip></div>
@@ -162,7 +162,7 @@ function App(){
  </FilterToolbar>
 
  </Card>
- {!available?<Card className="week-empty"><h2>Sin manifiesto para la semana {week}</h2><p>Los datos anonimizados corresponden a la semana 38 de 2026.</p><Button onClick={()=>changeWeek(archive)}>Ver semana 38 de 2026</Button></Card>:<>
+ {!available?<Card className="week-empty"><h2>Sin manifiesto para la semana {week}</h2><p>Los datos del manifiesto corresponden a la semana 38 de 2026.</p><Button onClick={()=>changeWeek(archive)}>Ver semana 38 de 2026</Button></Card>:<>
  {showCharts&&<section className="analytics-area" id="manifest-charts" aria-label="Gráficas del manifiesto">
  <div className="analytics-header"><h2>Gráficas del manifiesto</h2>
  <div role="group" aria-label="Tipo de análisis" className="flow-modes">
@@ -174,8 +174,8 @@ function App(){
  </section>}
  <section className="manifest-content" aria-label="Consulta de embarque">
  <Matrix filterKey={JSON.stringify(filters)} selection={selected} rows={rows} open={setDetail} weights={window.manifestData.weights} dates={distinct(data,'date')} date={filters.date} changeDate={v=>update('date',v)}
- vessel={<div className="vessel"><div className="ship-title"><h2>Embarque semanal</h2>
- <HelpTooltip label="Información del embarque">Manifiesto de la semana 38 de 2026, hoja Base. Consulta local sin conexión a datos en tiempo real.</HelpTooltip></div><div className="ship-meta"><Chip tone="info">Semana 38</Chip><span>2026</span></div></div>}
+ vessel={<div className="vessel"><div className="ship-title"><h2>{window.manifestData.vessel}</h2>
+ <HelpTooltip label="Información del embarque">Manifiesto de la semana 38 de 2026, hoja Base. Consulta local sin conexión a datos en tiempo real.</HelpTooltip></div><div className="ship-meta"><Chip tone="info">{window.manifestData.shipment}</Chip><span>{window.manifestData.customer}</span></div></div>}
  views={<div role="group" aria-label="Vista del manifiesto" className="manifest-views flow-modes">{labels.map((label,i)=><button type="button" key={label} aria-pressed={mode===i} onClick={()=>switchTo(i)}>{label}</button>)}</div>}
  references={mode===1?list:null}>
  {mode===1&&<div className="ref-body">
