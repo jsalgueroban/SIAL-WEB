@@ -4,7 +4,7 @@ import {Button,Chip,Pagination} from '@banasandev/banasan-ui'
 const fmt=n=>n.toLocaleString('es-CO')
 const base=[['id','#',46],['date','Fecha',74],['farm','Finca',158]]
 const source=[['code','Código',80],['receipt','Remisión',150],['farmTurn','T. finca',80],['portTurn','T. puerto',86]]
-const vehicle=[['plate','Placa',90],['container','Contenedor',142],['seal','Sello',115],['chassis','Chasis',100],['transport','Transporte',120],['carrier','Transportador',210],['kind','Tipo de contenedor',174],['seal2','Segundo sello',130]]
+const vehicle=[['plate','Placa',90],['container','Contenedor',142],['seal','Sello',115],['chassis','Chasis',100],['transport','Transporte',120],['driver','Conductor',285],['carrier','Transportador',210],['kind','Tipo de contenedor',174],['seal2','Segundo sello',130]]
 const load=[['w20','20 kg',76,true],['w17','17 kg',76,true],['w13','13 kg',76,true]]
 const sums=[['pallets','Estibas',82,true],['boxes','Cajas',94,true]]
 const times=[['exitPort','Salida puerto',135],['arrival','Llegada finca',127],['cut','Fin de corte',124],['loaded','Fin de carga',124],['departure','Salida finca',124],['port','Llegada puerto',138],['unloaded','Fin descargue',140]]
