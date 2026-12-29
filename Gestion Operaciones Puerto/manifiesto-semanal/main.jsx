@@ -146,7 +146,7 @@ function App(){
  return <>
  <div className="manifest-page">
  <div>
- <div className="page-eyebrow"><a href="index.html">Operaciones de puerto</a> / Embarques · Datos de demostración</div>
+ <div className="page-eyebrow"><a href="index.html">Operaciones de puerto</a> / Embarques · Datos anonimizados</div>
  <div className="manifest-heading">
  <div className="sial-heading-with-help"><h1 className="page-title">Manifiesto de embarque</h1>
  <HelpTooltip label="Información sobre Manifiesto de embarque">Consulta las cargas de la semana por finca, transporte y referencia. Los indicadores se actualizan con los filtros. Una remisión puede ocupar varias filas. Los contenedores se cuentan una sola vez. Las cajas corresponden a las referencias elegidas. Las estibas se cuentan por carga porque no están desglosadas por referencia.</HelpTooltip></div>
@@ -162,7 +162,7 @@ function App(){
  </FilterToolbar>
 
  </Card>
- {!available?<Card className="week-empty"><h2>Sin manifiesto para la semana {week}</h2><p>Los datos de demostración corresponden a la semana 38 de 2026.</p><Button onClick={()=>changeWeek(archive)}>Ver semana 38 de 2026</Button></Card>:<>
+ {!available?<Card className="week-empty"><h2>Sin manifiesto para la semana {week}</h2><p>Los datos anonimizados corresponden a la semana 38 de 2026.</p><Button onClick={()=>changeWeek(archive)}>Ver semana 38 de 2026</Button></Card>:<>
  {showCharts&&<section className="analytics-area" id="manifest-charts" aria-label="Gráficas del manifiesto">
  <div className="analytics-header"><h2>Gráficas del manifiesto</h2>
  <div role="group" aria-label="Tipo de análisis" className="flow-modes">
@@ -173,9 +173,9 @@ function App(){
  <Metrics rows={rows} dark={dark}/>}
  </section>}
  <section className="manifest-content" aria-label="Consulta de embarque">
- <Matrix selection={selected} rows={rows} open={setDetail} weights={window.manifestData.weights} dates={distinct(data,'date')} date={filters.date} changeDate={v=>update('date',v)}
- vessel={<div className="vessel"><div className="ship-title"><h2>Motonave de demostración</h2>
- <HelpTooltip label="Información del embarque">Manifiesto de la semana 38 de 2026, hoja Base. Consulta local sin conexión a datos en tiempo real.</HelpTooltip></div><div className="ship-meta"><Chip tone="info">DEMO-38</Chip><span>Cliente demo</span></div></div>}
+ <Matrix filterKey={JSON.stringify(filters)} selection={selected} rows={rows} open={setDetail} weights={window.manifestData.weights} dates={distinct(data,'date')} date={filters.date} changeDate={v=>update('date',v)}
+ vessel={<div className="vessel"><div className="ship-title"><h2>Embarque semanal</h2>
+ <HelpTooltip label="Información del embarque">Manifiesto de la semana 38 de 2026, hoja Base. Consulta local sin conexión a datos en tiempo real.</HelpTooltip></div><div className="ship-meta"><Chip tone="info">Semana 38</Chip><span>2026</span></div></div>}
  views={<div role="group" aria-label="Vista del manifiesto" className="manifest-views flow-modes">{labels.map((label,i)=><button type="button" key={label} aria-pressed={mode===i} onClick={()=>switchTo(i)}>{label}</button>)}</div>}
  references={mode===1?list:null}>
  {mode===1&&<div className="ref-body">

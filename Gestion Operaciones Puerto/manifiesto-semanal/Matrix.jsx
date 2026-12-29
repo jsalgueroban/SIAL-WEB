@@ -1,5 +1,5 @@
 import React,{useState,useRef,useEffect} from 'react'
-import {Button,Chip} from '@banasandev/banasan-ui'
+import {Button,Chip,Pagination} from '@banasandev/banasan-ui'
 
 const fmt=n=>n.toLocaleString('es-CO')
 const base=[['id','#',46],['date','Fecha',74],['farm','Finca',158]]
@@ -7,12 +7,12 @@ const source=[['code','Código',80],['receipt','Remisión',150],['farmTurn','T. 
 const vehicle=[['plate','Placa',90],['container','Contenedor',142],['seal','Sello',115],['chassis','Chasis',100],['transport','Transporte',120],['carrier','Transportador',210],['kind','Tipo de contenedor',174],['seal2','Segundo sello',130]]
 const load=[['w20','20 kg',76,true],['w17','17 kg',76,true],['w13','13 kg',76,true]]
 const sums=[['pallets','Estibas',82,true],['boxes','Cajas',94,true]]
-const times=[['arrival','Llegada finca',127],['cut','Fin de corte',124],['loaded','Fin de carga',124],['departure','Salida finca',124],['port','Llegada puerto',138],['unloaded','Fin descargue',140]]
+const times=[['exitPort','Salida puerto',135],['arrival','Llegada finca',127],['cut','Fin de corte',124],['loaded','Fin de carga',124],['departure','Salida finca',124],['port','Llegada puerto',138],['unloaded','Fin descargue',140]]
 const origin=[['fruit','Fruta',130],['sector','Sector',140],['company','Razón social',224],['group','Grupo productor',226]]
 const value=(r,key)=>key.startsWith('@')?r.q[key.slice(1)]:r[key]
 const modes=['General','Por referencia','Horarios','Vista extendida']
 import exportWorkbook from './exportWorkbook.js'
-export default function Matrix({selection,rows,open,weights,dates,date,changeDate,vessel,views,references,children}){
+export default function Matrix({filterKey,selection,rows,open,weights,dates,date,changeDate,vessel,views,references,children}){
  const [mode,setMode]=useState(0),[wide,setWide]=useState(false),[sort,setSort]=useState(['id',1]),[focus,setFocus]=useState(null),[find,setFind]=useState('')
  const grid=useRef(null),anchor=useRef(null)
  const [range,setRange]=useState(null)
@@ -21,7 +21,7 @@ export default function Matrix({selection,rows,open,weights,dates,date,changeDat
  const from=extend&&anchor.current?anchor.current:[i,j]
  anchor.current=from
  setRange([Math.min(i,from[0]),Math.max(i,from[0]),Math.min(j,from[1]),Math.max(j,from[1])])
- setFocus({id:data[i].id,key:cols[j][0]})
+ setFocus({id:pageRows[i].id,key:cols[j][0]})
  }
  useEffect(()=>{const exit=e=>{if(e.key==='Escape'&&!document.querySelector('[role=dialog]'))setWide(false)}
  window.addEventListener('keydown',exit);return()=>window.removeEventListener('keydown',exit)},[])
@@ -50,7 +50,8 @@ export default function Matrix({selection,rows,open,weights,dates,date,changeDat
  }else if(mode===2){
  add('Vehículo',vehicle.slice(0,2),'log');add('Tiempos de operación',times,'kg');add('Turnos',source.slice(2),'log');add('Totales',sumFields,'sum')
  }else{
- add('Identificación',source,'log');add('Transporte',vehicle,'kg');add('Producción',origin,'log');add('Horarios',times,'kg');groups.push(...productGroups);add('Cajas por peso',rows.some(r=>r.unknown)?[...load,['unknown','Sin peso',100,true]]:load,'kg');add('Totales',sumFields,'sum')
+ add('Identificación',source,'log');add('Transporte',vehicle,'kg');add('Producción',[...origin,['production','Semana producción',165],['transfer','Traslado',118],['modality','Modalidad',145]],'log')
+ if(!selection.length)add('Carga',[['long20','Larga 20 kg',132],['short20','Corta 20 kg',132],['equiv20','Total 20 kg',132],['net','Peso neto',126],['gross','Peso bruto',126]],'kg');add('Horarios',times,'kg');groups.push(...productGroups);add('Cajas por peso',rows.some(r=>r.unknown)?[...load,['unknown','Sin peso',100,true]]:load,'kg');add('Totales',sumFields,'sum')
  }
  const dialog=useRef(null)
  const [prefs,setPrefs]=useState(()=>{try{return JSON.parse(localStorage.getItem('sial.manifiesto.columnas.v1'))||{}}catch{return {}}})
@@ -81,7 +82,15 @@ export default function Matrix({selection,rows,open,weights,dates,date,changeDat
  finally{setBusy(false)}
  }
  const totals=cols.map(([k,,,sum])=>sum?data.reduce((n,r)=>n+(value(r,k)||0),0):null)
- const block=range?data.slice(range[0],range[1]+1).map(r=>cols.slice(range[2],range[3]+1).map(c=>value(r,c[0])??'')):[]
+ const [page,setPage]=useState(1),[size,setSize]=useState(20)
+ const current=Math.min(page,Math.max(1,Math.ceil(data.length/size)))
+ const pageRows=data.slice((current-1)*size,current*size)
+ useEffect(()=>setPage(1),[filterKey,sort,mode,find,Boolean(references)])
+ useEffect(()=>{
+  setRange(null);anchor.current=null;setFocus(null)
+  if(grid.current)grid.current.scrollTop=0
+ },[current,size,filterKey,sort])
+ const block=range?pageRows.slice(range[0],range[1]+1).map(r=>cols.slice(range[2],range[3]+1).map(c=>value(r,c[0])??'')):[]
  const many=block.length>1||block[0]?.length>1
  const cells=block.flat()
  function copy(e){
@@ -89,11 +98,11 @@ export default function Matrix({selection,rows,open,weights,dates,date,changeDat
  e.preventDefault()
  e.clipboardData.setData('text/plain',block.map(row=>row.join('\\t')).join('\\n'))
  }
- const selected=data.find(r=>r.id===focus?.id)
+ const selected=pageRows.find(r=>r.id===focus?.id)
  const selectedCol=cols.find(c=>c[0]===focus?.key)
  function move(e,i,j){
  const d={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowRight:[0,1],ArrowLeft:[0,-1]}[e.key]
- if(e.key==='Enter')open(data[i])
+ if(e.key==='Enter')open(pageRows[i])
  if(!d)return
  e.preventDefault()
  const target=grid.current.querySelector('tbody').rows[i+d[0]]?.cells[j+d[1]]
@@ -153,13 +162,17 @@ export default function Matrix({selection,rows,open,weights,dates,date,changeDat
  <colgroup>{cols.map((c,i)=><col key={c[0]} style={{width:i<3||(!c[0].startsWith("@")&&i!==cols.length-1)?c[2]:undefined}}/>)}</colgroup>
  <thead><tr>{visible.filter(g=>g[1].length).map(([title,cc,tone])=><th key={title} scope="colgroup" className={tone} colSpan={cc.length}>{title}</th>)}</tr>
  <tr>{cols.map(([k,label])=><th key={k} scope="col" aria-sort={key!==k?'none':dir===1?'ascending':'descending'}><button onClick={()=>setSort([k,key===k?-dir:1])}>{label}<span>{key===k?(dir===1?'↑':'↓'):'↕'}</span></button></th>)}</tr></thead>
- <tbody>{data.map((r,i)=><tr key={r.id} className={(i&&r.date!==data[i-1].date?'day ':'')+(selected===r?'chosen':'')}>{cols.map(([k,label,w,sum],j)=>{
+ <tbody>{pageRows.map((r,i)=><tr key={r.id} className={(i&&r.date!==pageRows[i-1].date?'day ':'')+(selected===r?'chosen':'')}>{cols.map(([k,label,w,sum],j)=>{
  const v=value(r,k),active=selected===r&&focus?.key===k
  return <td key={k} title={String(v??'')} tabIndex={active||(!selected&&i===0&&j===0)?0:-1} onMouseDown={e=>{if(e.shiftKey)e.preventDefault();select(i,j,e.shiftKey);if(e.shiftKey)e.currentTarget.focus({preventScroll:true})}} onFocus={e=>{if(!anchor.current&&e.target===e.currentTarget)select(i,j,false)}} onKeyDown={e=>move(e,i,j)} onDoubleClick={()=>open(r)} className={(sum?'numeric ':'')+(k==='boxes'?'strong ':k.startsWith('@')&&v?'quantity ':'')+(active?'cursor ':'' )+(range&&i>=range[0]&&i<=range[1]&&j>=range[2]&&j<=range[3]?'picked':'')}>
  {k==='farm'?<button onClick={()=>open(r)}>{v}</button>:sum?v?fmt(v):'':v??'—'}</td>
  })}</tr>)}</tbody>
  <tfoot><tr>{cols.map(([k],i)=><td key={k} className="numeric">{i===2?'Total filtrado':i===0?data.length:totals[i]!==null?fmt(totals[i]):''}</td>)}</tr></tfoot>
  </table>{!data.length&&<p className="empty">Sin resultados. Ajusta la búsqueda o limpia los filtros.</p>}
+ </div>
+
+ <div className="matrix-pagination">
+ <Pagination page={current} pageSize={size} total={data.length} pageSizeOptions={[5,10,20,50,100]} onPageChange={setPage} onPageSizeChange={s=>{setSize(s);setPage(1)}} label="registros"/>
  </div>
  </div></>
 }
